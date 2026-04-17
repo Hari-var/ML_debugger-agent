@@ -15,18 +15,18 @@ def load_agent():
 
 def fix_format(file,exception):
     agent = load_agent()
-    with open(file, 'r',encoding='utf-8') as f:
+    with open(file, 'r') as f:
         data = f.read()
-    response= agent.code_gem_debugger(ff.fix_format(data,exception,file_type="json"))
-    with open(file, 'w', encoding='utf-8') as f:
+    response= agent.code_gemini_debugger(ff.fix_format(data,exception,file_type="json"))
+    with open(file, 'w') as f:
         f.write(ec(response, 'json'))
 
 def code_debugger(code, error):
     try:
         agent = load_agent()
-        response = agent.code_gem_debugger(cdp.code_with_explanation(code, error))
+        response = agent.code_gemini_debugger(cdp.code_with_explanation(code, error))
         st.write(response)
-        with open(r'responses\correct_code.json', 'w', encoding='utf-8') as f:
+        with open(r'responses\correct_code.json', 'w') as f:
             f.write(ec(response, 'json'))
 
         try:
@@ -47,8 +47,8 @@ def code_debugger(code, error):
 def file_finder(files_list, error, excluded_files):
     try:
         agent = load_agent()
-        possible_file = agent.code_gem_debugger(fc.find_appropriate_file(files_list, error, excluded_files))
-        with open(r'responses\possible_file.json', 'w', encoding='utf-8') as f:
+        possible_file = agent.code_gemini_debugger(fc.find_appropriate_file(files_list, error, excluded_files))
+        with open(r'responses\possible_file.json', 'w'') as f:
             f.write(ec(possible_file, 'json'))
         try:
             data=epf(r'responses\possible_file.json')
